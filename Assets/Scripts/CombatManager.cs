@@ -10,15 +10,15 @@ public class CombatUI : MonoBehaviour
     public GameObject feedbackAbuela;
     public GameObject feedbackJesus;
     public GameObject feedbackCaballo;
+    public GameObject feedbackJack;   // enemigo
+    public GameObject feedbackAngel;  // nuevo personaje
 
     void Start()
     {
         basicAttackButton.onClick.AddListener(OnBasicAttackClicked);
 
         // Ocultamos todos al inicio
-        feedbackAbuela.SetActive(false);
-        feedbackJesus.SetActive(false);
-        feedbackCaballo.SetActive(false);
+        HideAllFeedback();
     }
 
     void OnBasicAttackClicked()
@@ -33,38 +33,47 @@ public class CombatUI : MonoBehaviour
         // 💥 Mostrar imagen según el personaje
         ShowFeedback(attacker.characterName);
 
+        // Cambiar sprite a animación de ataque
+        attacker.PlayAttackSprite();
+
         // Reducir velocidad
         attacker.currentSpeed /= 2f;
+
         if (attacker.currentSpeed < 1f)
         {
             attacker.currentSpeed = attacker.speed;
-            ShowFeedback(attacker.characterName); // vuelve a mostrar feedback de “recupera velocidad”
+            Debug.Log($"{attacker.characterName} recupera su velocidad base.");
         }
 
+        // Pasar turno
         turnManager.NextTurn();
     }
 
     void ShowFeedback(string characterName)
     {
         // Ocultar todos primero
-        feedbackAbuela.SetActive(false);
-        feedbackJesus.SetActive(false);
-        feedbackCaballo.SetActive(false);
+        HideAllFeedback();
 
         // Mostrar solo el del personaje actual
         switch (characterName.ToLower())
         {
             case "abuela":
-                feedbackAbuela.SetActive(true);
+                if (feedbackAbuela) feedbackAbuela.SetActive(true);
                 break;
             case "jesus":
-                feedbackJesus.SetActive(true);
+                if (feedbackJesus) feedbackJesus.SetActive(true);
                 break;
             case "caballo":
-                feedbackCaballo.SetActive(true);
+                if (feedbackCaballo) feedbackCaballo.SetActive(true);
+                break;
+            case "jack":
+                if (feedbackJack) feedbackJack.SetActive(true);
+                break;
+            case "angel":
+                if (feedbackAngel) feedbackAngel.SetActive(true);
                 break;
             default:
-                Debug.LogWarning($"⚠️ No hay panel de feedback para {characterName}");
+                Debug.LogWarning($"⚠️ No hay panel de feedback asignado para {characterName}");
                 break;
         }
 
@@ -75,8 +84,10 @@ public class CombatUI : MonoBehaviour
 
     void HideAllFeedback()
     {
-        feedbackAbuela.SetActive(false);
-        feedbackJesus.SetActive(false);
-        feedbackCaballo.SetActive(false);
+        if (feedbackAbuela) feedbackAbuela.SetActive(false);
+        if (feedbackJesus) feedbackJesus.SetActive(false);
+        if (feedbackCaballo) feedbackCaballo.SetActive(false);
+        if (feedbackJack) feedbackJack.SetActive(false);
+        if (feedbackAngel) feedbackAngel.SetActive(false);
     }
 }

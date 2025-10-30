@@ -15,8 +15,11 @@ public class CharacterData : MonoBehaviour
     [HideInInspector] public float currentSpeed;
     public int attack = 2;
 
+    [Header("Equipo")]
+    public int team; // 1 = aliados, 2 = enemigos
+
     [Header("Indicador de turno")]
-    public GameObject turnIndicator; // 🔥 Aro o sprite de turno (asígnalo en el Inspector)
+    public GameObject turnIndicator;
 
     [Header("Sprites (opcional)")]
     public Sprite idleSprite;
@@ -27,27 +30,19 @@ public class CharacterData : MonoBehaviour
     {
         currentSpeed = speed;
 
-        // 🔄 Desactivar indicador al inicio
         if (turnIndicator != null)
             turnIndicator.SetActive(false);
 
-        // Si no se asignó, intenta buscar el SpriteRenderer automáticamente
         if (spriteRenderer == null)
             spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    /// <summary>
-    /// Activa o desactiva el indicador de turno visual.
-    /// </summary>
     public void SetTurnIndicator(bool active)
     {
         if (turnIndicator != null)
             turnIndicator.SetActive(active);
     }
 
-    /// <summary>
-    /// Cambia temporalmente al sprite de ataque y vuelve al normal luego de un tiempo.
-    /// </summary>
     public void PlayAttackSprite(float duration = 0.5f)
     {
         if (spriteRenderer == null || attackSprite == null) return;
@@ -63,9 +58,6 @@ public class CharacterData : MonoBehaviour
             spriteRenderer.sprite = idleSprite;
     }
 
-    /// <summary>
-    /// Normaliza la velocidad si sale de los rangos válidos.
-    /// </summary>
     public void NormalizeSpeed()
     {
         if (currentSpeed < 1f)

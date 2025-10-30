@@ -7,7 +7,7 @@ public class SkillData : ScriptableObject
     [TextArea] public string descripcion;
 
     public int costoTurnos;
-    public int daño;
+    public int dano;
     public int curacion;
     public int turnosRecarga;
 }
